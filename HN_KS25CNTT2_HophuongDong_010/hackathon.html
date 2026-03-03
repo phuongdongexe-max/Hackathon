@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon</title>
+</head>
+<body>
+    <script>
+        const favoriteMoviesWatchlistManager = {
+            watchlist: [
+            {id : 'M001', 
+            title : "Inception", 
+            director : "Christopher Nolan",
+            genre : "Action",
+            year : 2010,
+            rating : 10.0},
+
+            {id : 'M002', 
+            title : "Parasite", 
+            director : "Bong Joon-ho",
+            genre : "Thriller",
+            year : 2016,
+            rating : 9.0},
+
+            {id : 'M003', 
+            title : "Naruto", 
+            director : "Mangaka",
+            genre : "Comedy",
+            year : 2000,
+            rating : 10.0},
+
+            {id : 'M004', 
+            title : "G.O.A.T", 
+            director : "Nguyen Van A",
+            genre : "Drama",
+            year : 2026,
+            rating : 10.0},
+
+            {id : 'M005', 
+            title : "One Piece", 
+            director : "Oda",
+            genre : "Horror",
+            year : 2006,
+            rating : 10.0},
+            ],
+
+            addNewfilm: () => {
+                let checkId = prompt("Nhập id cho phim mới:");
+                if (checkId.toLocaleUpperCase.trim().includes() == watchlist.id){
+                    console.log("Id phim này đã tồn tại trước đó!!! Vui lòng nhập id mới");
+                } else {
+                    let newFilmName = prompt("Nhập tên cho bộ phim mới:")
+                    if (newFilmName.trim().includes() == watchlist.title.trim()){
+                        alert("Bộ phim này đã tồn tại trong danh sách!!!");
+                    } else {
+                        return watchlist.title.push(newFilmName);
+                    }
+
+                    let newDirector = prompt("Nhập tên tác giả bộ phim:")
+                        return watchlist.director.push(newDirector);
+
+                    let genreOfFilm = prompt("Nhập thể loại của bộ phim đó:");
+                    if (genreOfFilm.trim().includes() != "Thriller" 
+                    || genreOfFilm.trim().includes() != "Action"
+                    || genreOfFilm.trim().includes() != "Drama"
+                    || genreOfFilm.trim().includes() != "Sci-Fi"
+                    || genreOfFilm.trim().includes() != "Comedy"
+                    || genreOfFilm.trim().includes() != "Horror"){
+                        console.log("Thể loại không hợp lệ. Phải là một trong các giá trị: 'Action', 'Drama', 'Sci-Fi', 'Comedy', 'Horror', 'Thriller'.");
+                    } else {
+                        return watchlist.genre.push(genreOfFilm);
+                    }
+
+                    let yearFilmSta = prompt("Nhập năm phát hành bộ phim:");
+                    if(yearFilmSta > 1900 && yearFilmSta <= (yearFilmSta + 2026 + 5)){
+                        return watchlist.year.push(yearFilmSta);
+                    } else {
+                        alert("Số năm phát hành không hợp lệ");
+                    }
+                    let ratingFilm  = prompt("Nhập điểm đánh giá bộ phim:");
+                }
+                watchlist.push();
+                
+                
+            },
+
+            removeFilm: () => {
+                let nameOfFilm = prompt("Nhập id phim bạn muốn xóa").trim();
+                if(nameOfFilm.includes() == watchlist.title) {
+                    let checkYN = prompt(`Bạn chắc chắn muốn xóa phim này hay không?? (y: có, n: không)`).toLocaleLowerCase;
+                    if (checkYN == 'y'){
+                        delete watchlist.title;
+                        console.log("Đã xóa thành công");
+                    } else if (checkYN == 'n'){
+                        return;
+                    } else {
+                        console.log(`Lựa chọn không hợp lệ`);
+                    }
+                }
+            },
+
+            showFavFilmList: () => {
+                watchlist.forEach(film, index => {
+                    console.log(`Mã bộ phim ${watchlist.id} || Tên bộ phim: ${watchlist.title} || Tác giả: ${watchlist.director} || Thể loại: ${watchlist.genre} || Năm phát hành: ${watchlist.year} || Điểm đánh giá ${watchlist.rating}`);
+                });
+            },
+
+            updateData: () => {
+                let findName = prompt("Nhập tên phim cần tìm:").toLocaleLowerCase();
+                findName.filter(f => f.id == watchlist.id.toLocaleLowerCase())
+                
+            },
+
+            foundFilm: () => {
+                
+            },
+
+    
+
+
+            
+            start: () => {
+                let choice = [];
+                do {
+                    choice = prompt(`=== Ứng dụng quản lý danh sách phim yêu thích ===
+1. Thêm phim mới
+2. Xóa phim
+3. Hiển thị danh sách watchlist
+4. Cập nhật thông tin phim
+5. Cập nhật rating hoặc genre
+6. Tìm kiếm theo title hoặc director
+7. Lọc theo genre
+8. Tính điểm trung bình rating
+9. Sắp xếp theo năm
+10. Phân tích mức độ trong watchlist
+0. Thoát ứng dụng`);
+                    switch (choice) {
+                        case "1": addNewfilm(); break;
+                        case "2": removeFilm(); break;
+                        case "3": showFavFilmList(); break;
+                        case "4": updateData(); break;
+                        case "5": break;
+                        case "6": break;
+                        case "7": break;
+                        case "8": break;
+                        case "9": break;
+                        case "10": break;
+                        case "0": alert("Đã thoát chương trình!!!"); break;
+                        default: alert("Lựa chọn không hợp lệ!!! Vui lòng chọn từ 0 đến 10");
+                    }
+                } while (choice != 0);
+            }
+        }
+
+
+
+
+        favoriteMoviesWatchlistManager.start();
+    </script>
+</body>
+</html>
